@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل ثيم ختم</title>
+<meta name="description" content="شرح ثيم «ختم» لمتاجر سلة خطوة بخطوة: الألوان والخط، وأقسام الصفحة الرئيسية، وصفحة المنتج، ومقاسات الصور، وحلول الأسئلة المتكررة.">
+<meta property="og:title" content="دليل ثيم ختم">
+<meta property="og:description" content="الألوان والخط، وأقسام الصفحة الرئيسية، وصفحة المنتج، ومقاسات الصور، وحلول الأسئلة المتكررة.">
+<meta property="og:image" content="https://naqsh-theme.github.io/khatm/img/hero.jpg">
+<meta property="og:locale" content="ar_SA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc93c'/%3E%3Cg fill='none' stroke='%230d2329' stroke-width='2'%3E%3Crect x='8' y='8' width='16' height='16'/%3E%3Crect x='8' y='8' width='16' height='16' transform='rotate(45 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/nq-ar-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+@font-face{font-family:Nq;src:url(fonts/nq-ar-900.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+060C-065F,U+066A-06EF,U+06FA-06FF,U+200C-200F}
+@font-face{font-family:Nq;src:url(fonts/nq-la-900.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0000-00FF,U+2013-2026}
+:root{color-scheme:light dark;--sun:#ffc93c;--night:#0d2329;
+--bg:light-dark(#fff,#0b1a1f);--ink:light-dark(#0d2329,#eef4f4);--soft:light-dark(#4b5f64,#a9bcc0);--line:light-dark(#d9e2e3,#24393f);--zone:light-dark(#eef3f3,#12262c);--act:light-dark(#0b5c6b,#7fd3df);--h:Nq,"IBM Plex Sans Arabic",Tahoma,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);font-weight:900;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,4.8vw,54px)}
+h3{font-size:26px}
+p{margin:0;max-width:62ch}
+img{display:block;width:100%;height:auto}
+a{color:var(--act)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.in{max-width:1220px;margin:auto;padding-inline:max(20px,2vw)}
+.lead{margin-top:16px;color:var(--soft);font-size:18px}
+
+.top{position:relative;isolation:isolate;background:var(--sun);color:#0d2329;overflow:hidden}
+.top picture{position:absolute;inset:0;z-index:-1}
+.top img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.top .in{display:flex;flex-direction:column;justify-content:center;min-height:clamp(440px,64svh,620px);padding-block:48px}
+.top h1{font-size:clamp(64px,9.6vw,136px);line-height:.95;max-width:4.2em}
+.top p{margin-top:40px;max-width:23em;font-size:clamp(18px,1.6vw,21px);font-weight:500;line-height:1.65}
+
+nav{background:var(--night);position:sticky;top:0;z-index:5}
+nav .in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-inline:max(8px,2vw)}
+nav a{flex:none;color:#fff;text-decoration:none;padding:14px 13px;font-weight:500;font-size:16px}
+nav a:hover{color:var(--sun)}
+nav a:focus-visible{outline-color:var(--sun);outline-offset:-4px}
+
+section{padding-block:clamp(56px,8vw,104px)}
+.zone{background:var(--zone)}
+
+/* البداية */
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(32px,5vw,80px);align-items:start}
+.steps{list-style:none;margin:36px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:60px minmax(0,1fr);padding-block:20px;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font:900 40px/1 var(--h);color:var(--act)}
+.steps p{margin-top:4px;color:var(--soft)}
+.steps b,dd b,.lead b,details b{font-weight:600;color:var(--ink)}
+.look{position:sticky;top:88px}
+.look div{height:min(660px,76svh);overflow-y:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 60px -34px #0009;scrollbar-width:thin}
+.look p{margin-top:12px;font-size:15px;color:var(--soft)}
+
+/* الألوان */
+.hue{background:var(--night);color:#fff}
+.hue .lead,.hue dd{color:#c3d1d4}
+.hue .lead b,.hue dt{color:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 22px}
+.dots button{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 8px 6px 18px;border:1px solid #ffffff2e;border-radius:99px;background:none;cursor:pointer;font-weight:500}
+.dots i{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff40}
+.dots button:hover{border-color:#fff}
+.dots [aria-pressed=true]{background:#fff;color:#0d2329;border-color:#fff}
+.dots button:focus-visible{outline-color:var(--sun)}
+.hue figure{margin:0;border-radius:18px;overflow:hidden;background:#17343c;aspect-ratio:1100/619}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:40px 0 0}
+.three div{border-top:3px solid #ffffff2e;padding-top:16px;transition:border-color .3s}
+.three .on{border-color:var(--sun)}
+.three dt{font:900 24px/1.2 var(--h)}
+.three dd{margin:8px 0 0}
+.hue .foot{margin-top:32px;color:#c3d1d4}
+
+/* البطاقات */
+.kinds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,60px);align-items:center;margin-top:40px}
+.list{display:grid}
+.list button{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center;text-align:start;padding:13px 16px;border:0;border-radius:12px;background:none;cursor:pointer;min-height:48px}
+.list b{font-weight:600}
+.list span{color:var(--soft)}
+.list button:hover{background:color-mix(in srgb,var(--act) 10%,transparent)}
+.list [aria-pressed=true],.list [aria-pressed=true]:hover{background:var(--sun);color:#0d2329}
+.list [aria-pressed=true] span{color:#0d2329}
+.stage{background:color-mix(in srgb,var(--tone),#000 34%);border-radius:24px;padding:clamp(20px,5vw,58px);transition:background .4s}
+.card{position:relative;aspect-ratio:1.586;border-radius:5.2cqi;background:radial-gradient(120% 130% at 20% 10%,#ffffff36,transparent 55%),linear-gradient(120deg,transparent 50%,#00000038),var(--tone);color:#fff;overflow:hidden;box-shadow:0 34px 60px -24px #000c;rotate:-2deg}
+.stage>div{container-type:inline-size}
+.card canvas{position:absolute;inset:0;width:100%;height:100%}
+.card strong{position:absolute;top:7%;right:6.4%;width:60%;font:900 11.4cqi/1.06 var(--h)}
+.card em{position:absolute;bottom:32%;right:6.4%;font:900 5.6cqi/1 var(--h)}
+.card i{position:absolute;bottom:8%;right:6.4%;left:6.4%;height:16.5%;display:grid;place-items:center;border-radius:1cqi;background:linear-gradient(100deg,#b9c2c5,#f3f6f6 35%,#c4ccce 62%,#eef1f1);color:#24363b;font:900 5.4cqi/1 var(--h);font-style:normal}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.pick span{margin-inline-end:6px;font-weight:600}
+.pick button{min-height:44px;padding:6px 18px;border:1px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer;font-weight:500}
+.pick button:hover{border-color:var(--act)}
+.pick [aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pick [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0d2329}}
+:root[data-theme=dark] .pick [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0d2329}
+.note{margin-top:32px;color:var(--soft)}
+
+/* الأقسام */
+.order{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.order img{border-radius:9px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover}
+.order b{display:block;margin-top:9px;font-weight:600;font-size:16px;line-height:1.4}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
+figure{margin:0}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.hero p,.pair p{margin-top:10px;color:var(--soft)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(28px,4vw,56px);margin-top:64px}
+.pair .shot{margin-bottom:20px;aspect-ratio:1100/619;display:grid;align-items:center;background:#fff}
+dl{margin:0}
+.rows div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:4px 18px;padding-block:11px;border-top:1px solid var(--line)}
+.rows dt{font-weight:600}
+.rows dd{margin:0;color:var(--soft)}
+.hero .rows{margin-top:20px}
+.hero .rows div{grid-template-columns:minmax(0,7em) minmax(0,1fr)}
+
+/* صفحة المنتج */
+.page{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:40px}
+.map{position:relative;border-radius:16px;border:1px solid var(--line);background:#fff}
+.map img{border-radius:15px}
+.map span{position:absolute;translate:-50% -50%;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--sun);color:#0d2329;font:900 18px/1 var(--h);box-shadow:0 2px 8px #0005,0 0 0 3px #fff}
+.keys{list-style:none;margin:0;padding:0;counter-reset:k}
+.keys li{counter-increment:k;display:grid;grid-template-columns:44px minmax(0,1fr);padding-block:12px;border-top:1px solid var(--line)}
+.keys li:first-child{border:0;padding-top:0}
+.keys li::before{content:counter(k);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--sun);color:#0d2329;font:900 18px/1 var(--h);margin-top:2px}
+.keys b{font-weight:600}
+.keys p{color:var(--soft);line-height:1.65}
+
+/* الإعدادات */
+.sets{columns:2;column-gap:clamp(32px,5vw,72px);margin-top:44px}
+.sets>div{break-inside:avoid;margin-bottom:48px}
+.sets h3{margin-bottom:14px}
+.sets h3+p{margin:-8px 0 14px;font-size:16px;color:var(--soft)}
+
+/* المقاسات */
+.sizes{background:var(--sun);color:#0d2329}
+.sizes .lead{color:#0d2329}
+.sizes ul{list-style:none;margin:48px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px clamp(20px,3vw,44px)}
+.sizes li{flex:none;width:max-content;max-width:100%}
+.sizes i{display:block;width:calc(var(--w)*clamp(.13px,.0155vw,.19px));aspect-ratio:var(--w)/var(--t);border:2.5px solid #0d2329;border-radius:6px;background:#ffffff59;margin-bottom:14px}
+.sizes b{display:block;font:900 23px/1.2 var(--h)}
+.sizes .film{margin-top:44px;font-weight:500}
+
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding-block:18px;font-weight:600;font-size:19px}
+details p{padding-bottom:22px;color:var(--soft)}
+.faq{margin-top:36px}
+
+footer{background:var(--night);color:#fff;padding-block:clamp(56px,7vw,88px)}
+footer p{margin-top:14px;color:#c9d6d8}
+footer a{color:var(--sun)}
+
+@media(max-width:1000px){.order{grid-template-columns:repeat(4,minmax(0,1fr))}.start{grid-template-columns:minmax(0,1fr) minmax(0,320px)}}
+@media(max-width:860px){
+.start,.kinds,.hero,.page{grid-template-columns:minmax(0,1fr)}
+.look{position:static}.look div{height:460px}
+.kinds .side{order:-1}
+.three{grid-template-columns:minmax(0,1fr);gap:26px}
+.sets{columns:1}
+}
+@media(max-width:700px){
+.top img{object-position:center bottom}
+.top .in{min-height:min(620px,86svh);justify-content:flex-start;padding-block:34px}
+.top h1{font-size:clamp(62px,20vw,96px)}
+.top p{font-size:18px;margin-top:26px}
+.pair{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:48px}
+.hero{margin-top:52px;padding-top:44px}
+.map{margin-inline:-8px}.map span,.keys li::before{width:24px;height:24px;font-size:15px}.map span{box-shadow:0 0 0 2px #fff}
+}
+@media(max-width:560px){
+.order{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rows div{grid-template-columns:minmax(0,1fr)}
+.list button{grid-template-columns:minmax(0,1fr);gap:0;padding:9px 14px;line-height:1.5}
+.dots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sizes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+.sizes li{width:auto;font-size:15px}
+.sizes i{width:calc(var(--w)*.078px)}
+.sizes b{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<picture><source media="(max-width:700px)" srcset="img/scene-tall.webp"><img src="img/scene.webp" width="1600" height="900" alt="بطاقات منقوشة على قواعد صفراء، من صور الثيم" fetchpriority="high"></picture>
+<div class="in"><h1>دليل ثيم ختم</h1><p>من تركيب الثيم إلى أول طلب: الألوان، وأقسام الصفحة الرئيسية، وصفحة المنتج، ومقاسات الصور.</p></div>
+</header>
+
+<nav aria-label="أقسام الدليل"><div class="in">
+<a href="#start">البداية</a><a href="#colors">الألوان</a><a href="#cards">البطاقات</a><a href="#blocks">أقسام الرئيسية</a><a href="#product">صفحة المنتج</a><a href="#settings">كل الإعدادات</a><a href="#sizes">مقاسات الصور</a><a href="#help">أسئلة وحلول</a>
+</div></nav>
+
+<main>
+<section id="start"><div class="in start">
+<div>
+<h2>متجرك جاهز من أول تركيب</h2>
+<p class="lead">بعد التركيب تظهر صفحة رئيسية كاملة من منتجاتك وتصنيفاتك، ويراها زبائنك كما في الصورة. وهذه ست خطوات تجعلها بهوية متجرك. كلها تبدأ من لوحة سلة: <b>المتجر وقنوات البيع</b>، ثم <b>تصميم المتجر</b>، ثم <b>تخصيص النسخة</b>.</p>
+<ol class="steps">
+<li><div><h3>ارفع الشعار</h3><p>من «هوية وبيانات المتجر» افتح «بيانات المتجر». وبدون شعار يظهر اسم متجرك مكتوباً.</p></div></li>
+<li><div><h3>اختر اللون</h3><p>من الصفحة نفسها افتح «لون المتجر». تتبعه الأزرار والروابط، والباقي في <a href="#colors">قسم الألوان</a>.</p></div></li>
+<li><div><h3>اختر الخط</h3><p>من «خط المتجر». ولتُكتب به العناوين أيضاً افتح «خيارات التصميم»، ثم «خط العناوين»، واختر «خط المتجر».</p></div></li>
+<li><div><h3>رتّب أقسام الرئيسية</h3><p>من «صفحات المتجر» اضغط «إضافة عنصر جديد». أول قسم تضيفه يحل محل الصفحة الجاهزة كلها، فأضف أقسامك كلها ثم احفظ.</p></div></li>
+<li><div><h3>أضف رقم واتساب</h3><p>من «الإعدادات الأساسية» للمتجر افتح «قنوات خدمة العملاء». يظهر الزر في كل الصفحات بعد حفظ الرقم.</p></div></li>
+<li><div><h3>جرّب الشراء من جوالك</h3><p>أكمل طلباً واحداً إلى آخره قبل أن تعلن عن المتجر.</p></div></li>
+</ol>
+</div>
+<div class="look"><div tabindex="0" role="region" aria-label="صورة الصفحة الجاهزة كاملة"><img src="img/ready.jpg" width="760" height="2160" alt="صفحة رئيسية جاهزة: الواجهة، ثم أقسام المتجر، ثم أحدث المنتجات، ثم قصة البطاقة، ثم عرض بعدّ تنازلي"></div><p>الصفحة الجاهزة في متجر تجريبي. مرّر داخل الصورة لترى بقيتها.</p></div>
+</div></section>
+
+<section id="colors" class="hue"><div class="in">
+<h2>لون واحد يلوّن المتجر</h2>
+<p class="lead">اختر <b>لون المتجر</b> في سلة، ثم حدّد من <b>ألوان المتجر</b> في «خيارات التصميم» ما يتلوّن معه. اضغط لوناً لترى الصفحة به:</p>
+<div class="dots" id="dots" role="group" aria-label="لون المتجر"></div>
+<figure><img id="hue" src="img/colors/khatm.jpg" width="1100" height="619" loading="lazy" alt="الصفحة الرئيسية بألوان ختم"></figure>
+<dl class="three" id="three">
+<div><dt>ألوان ختم</dt><dd>أصفر وكحلي كما في صور الثيم. يتغير معها لون الأزرار والروابط فقط.</dd></div>
+<div><dt>درجات من لون متجري</dt><dd>صورة الواجهة والعروض والأقسام الداكنة وأسفل الصفحة تأخذ درجات من لون متجرك.</dd></div>
+<div><dt>أختارها بنفسي</dt><dd>أربعة ألوان تحددها أنت: العروض، والأقسام الداكنة، والخلفية، والنصوص.</dd></div>
+</dl>
+<p class="foot">لون الكلام فوق كل لون يتغير وحده ليبقى مقروءاً. والتلوين لصورة الثيم الجاهزة، أما صورتك فتظهر بألوانها.</p>
+</div></section>
+
+<section id="cards" class="zone"><div class="in">
+<h2>نوع المنتج يصنع البطاقة</h2>
+<p class="lead">كل منتج بلا صورة يظهر بطاقة منقوشة باسمه، ويكتب الثيم عليها كيف سيصل. اضغط نوعاً لترى بطاقته.</p>
+<div class="kinds">
+<div class="list" id="list" role="group" aria-label="نوع المنتج في سلة"></div>
+<div class="side"><div class="stage" id="stage"><div><div class="card" aria-live="polite"><canvas id="ink" width="1024" height="646" aria-hidden="true"></canvas><strong id="cname"></strong><em id="ckind"></em><i id="cstrip"></i></div></div></div>
+<div class="pick" id="pick" role="group" aria-label="نقش البطاقات"><span>نقش البطاقات</span></div></div>
+</div>
+<p class="note">يأخذ كل منتج لوناً ثابتاً من ثمانية ألوان. وإذا رفعت صورة للمنتج ظهرت صورته، إلا إذا اخترت «البطاقة دائماً» من «صورة المنتج الرقمي».</p>
+</div></section>
+
+<section id="blocks"><div class="in">
+<h2>أقسام الصفحة الرئيسية</h2>
+<p class="lead">سبعة أقسام خاصة بختم، ومعها أقسام سلة المعروفة مثل البنرات والمنتجات المميزة وآراء العملاء. ابدأ بترتيب مقترح حسب ما تبيعه:</p>
+<div class="pick" id="sell" role="group" aria-label="ماذا تبيع؟"></div>
+<ol class="order" id="order"></ol>
+
+<div class="hero"><figure class="shot"><img loading="lazy" src="img/hero.jpg" width="1424" height="801" alt="قسم الواجهة: خلفية صفراء وبطاقات منقوشة وعنوان كبير"></figure>
+<div><h3>الواجهة</h3><p>أول ما يراه الزائر: صورة تملأ الشاشة، وعنوان كبير، وزر.</p>
+<dl class="rows"><div><dt>العنوان</dt><dd>حتى 60 حرفاً، وكل فاصلة تبدأ سطراً جديداً.</dd></div><div><dt>خانة بحث</dt><dd>خانة كبيرة تحت النص، مفيدة إذا كانت منتجاتك كثيرة.</dd></div><div><dt>الصورة</dt><dd>واحدة للكمبيوتر وأخرى للجوال. اتركها فارغة لتظهر صورة الثيم.</dd></div><div><dt>الفيديو</dt><dd>رابط MP4 قصير بلا صوت يحل محل الصورة بعد تحميل الصفحة.</dd></div></dl></div></div>
+
+<div class="pair" id="more"></div>
+</div></section>
+
+<section id="product" class="zone"><div class="in">
+<h2>ماذا يظهر في صفحة المنتج؟</h2>
+<p class="lead">كل ما في الصورة يعمل من أول تركيب، عدا الوعود التي تكتبها أنت، وزر واتساب الذي ينتظر رقمك. ومن «خيارات التصميم» توقف ما لا تحتاجه أو تغيّر كلامه.</p>
+<div class="page">
+<div class="map"><img loading="lazy" src="img/product.jpg" width="1440" height="1210" alt="صفحة اشتراك في متجر تجريبي: البطاقة، والمدد، وطرق الدفع، والوعود، وخطوات الاستخدام"><i id="pins"></i></div>
+<ol class="keys">
+<li><div><b>شريط يُكشط</b><p>يكشطه المتسوق ليرى مثالاً على ما سيصله. الكود الظاهر مثال وليس كوداً حقيقياً.</p></div></li>
+<li><div><b>كيف يصلك؟</b><p>سطر يكتبه الثيم حسب نوع المنتج.</p></div></li>
+<li><div><b>المدد والفئات</b><p>سعر كل مدة، وتكلفتها في الشهر، ونسبة التوفير.</p></div></li>
+<li><div><b>طرق الدفع</b><p>شعارات الطرق المفعّلة في متجرك.</p></div></li>
+<li><div><b>وعودك للمتسوق</b><p>حتى ثلاثة أسطر تكتبها أنت. اكتب ما تلتزم به فعلاً، والخانة الفارغة لا تظهر.</p></div></li>
+<li><div><b>خطوات الاستخدام</b><p>ثلاث خطوات للكود أو الاشتراك أو الملف أو الخدمة. ويمكنك كتابتها بكلامك، حتى خمس خطوات.</p></div></li>
+<li><div><b>واتساب</b><p>تصلك الرسالة وفيها اسم المنتج ورابطه، فتعرف عن ماذا يسأل الزبون.</p></div></li>
+</ol>
+</div>
+</div></section>
+
+<section id="settings"><div class="in">
+<h2>كل الإعدادات</h2>
+<p class="lead">كلها في «خيارات التصميم»، ولكل خيار قيمة مناسبة من البداية. غيّر ما تحتاجه فقط.</p>
+<div class="sets" id="sets"></div>
+</div></section>
+
+<section id="sizes" class="sizes"><div class="in">
+<h2>مقاسات الصور بالبكسل</h2>
+<p class="lead">الأشكال مرسومة بنسبها الحقيقية. وكل خانة صورة تتركها فارغة تظهر فيها صورة الثيم.</p>
+<ul id="frames"></ul>
+<p class="film">فيديو الواجهة بمقاس صورتها، بصيغة MP4 وبلا صوت: أقل من 5 ميجا للكمبيوتر، وأقل من 3 ميجا للجوال.</p>
+</div></section>
+
+<section id="help"><div class="in">
+<h2>أسئلة وحلول</h2>
+<div class="faq">
+<details open><summary>أضفت قسماً واحداً فاختفت بقية الصفحة</summary><p>الصفحة الجاهزة تظهر ما دامت رئيسيتك بلا أقسام. أضف بقية أقسامك وستظهر بالترتيب الذي تختاره. وإذا حذفت أقسامك كلها رجعت الصفحة الجاهزة.</p></details>
+<details><summary>غيّرت لون المتجر وبقيت الواجهة صفراء</summary><p>من «خيارات التصميم» افتح «ألوان المتجر» واختر «درجات من لون متجري». التلوين لصورة الثيم الجاهزة، أما صورتك فتظهر بألوانها.</p></details>
+<details><summary>غيّرت الخط ولم تتغير العناوين</summary><p>من «خيارات التصميم» افتح «خط العناوين» واختر «خط المتجر». البطاقات المنقوشة تبقى بخط ختم.</p></details>
+<details><summary>زر واتساب لا يظهر</summary><p>أضف الرقم في «قنوات خدمة العملاء» من «الإعدادات الأساسية» لمتجرك، وتأكد أن «زر واتساب في كل الصفحات» مفعّل. وإذا ظهر زران فعندك تطبيق واتساب آخر، فأوقف أحدهما.</p></details>
+<details><summary>لا أجد «منتج رقمي» أو «بطاقة رقمية» عند إضافة منتج</summary><p>باقة بيسك في سلة تدعم المنتجات الجاهزة فقط، والأنواع الأخرى في باقتي بلس وبرو، كما في <a href="https://help.salla.sa/en/article/create-new-store-on-salla/uqwvq1ztbcbj7ldi0xwbee7h">مركز مساعدة سلة</a>.</p></details>
+<details><summary>الاشتراك مكتوب عليه «كود»</summary><p>لا يوجد في سلة نوع اسمه اشتراك، فيتعرف عليه الثيم من الكلام. اكتب «اشتراك» أو «عضوية» في اسم المنتج، أو في اسم تصنيفه إذا كان بطاقة رقمية.</p></details>
+<details><summary>المدد تظهر قائمة منسدلة</summary><p>الصفوف تظهر للمنتج الرقمي الذي له خيار واحد من نوع «اختيار واحد» وفيه من قيمتين إلى ست. وليظهر سعر الشهر ونسبة التوفير اكتب المدة في اسم القيمة: شهر، 3 أشهر، سنة.</p></details>
+<details><summary>هل الكود الذي يظهر بعد الكشط حقيقي؟</summary><p>لا، هو مثال ثابت يوضح الشكل، ومكتوب تحته أنه مثال. الكود الحقيقي ترسله سلة بعد الدفع. ويمكنك إيقاف الكشط من «شريط يُكشط على البطاقة».</p></details>
+<details><summary>أريد كتابة نصوص التسليم وخطوات الاستخدام بكلامي</summary><p>من «خيارات التصميم» فعّل «أكتب النصوص بنفسي»، فتظهر خانة لكل نوع. واترك أي خانة فارغة ليبقى نص الثيم.</p></details>
+<details><summary>العد التنازلي لا يظهر</summary><p>تأكد أن المنتج عليه سعر مخفّض، وأن للتخفيض تاريخ انتهاء لم يمر بعد. الوقت محسوب بتوقيت الرياض.</p></details>
+<details><summary>طرق الدفع تحت زر الشراء ناقصة</summary><p>تظهر الطرق المفعّلة في متجرك فقط. فعّل الباقي من إعدادات الدفع في سلة.</p></details>
+<details><summary>العناوين كبيرة أو المسافات واسعة</summary><p>من «خيارات التصميم» اختر «متوسط» في «حجم العناوين»، و«متقاربة» في «المسافة بين أقسام الصفحة الرئيسية».</p></details>
+<details><summary>الشعار لا يظهر في الوضع الداكن</summary><p>شعارك داكن على خلفية داكنة. ارفع نسخة فاتحة منه بخلفية شفافة في «شعار الوضع الداكن».</p></details>
+<details><summary>هل يصلح الثيم للمنتجات التي تُشحن؟</summary><p>نعم. تظهر بصورها ويُكتب عليها أنها تُشحن إلى العنوان. وإذا كانت أغلب منتجاتك مشحونة فاختر «مربعة» في «شكل الصورة».</p></details>
+</div>
+</div></section>
+</main>
+
+<footer><div class="in">
+<h2>لم تجد الجواب؟</h2>
+<p>راسلنا على <a href="mailto:muathaas2021@gmail.com" dir="ltr">muathaas2021@gmail.com</a>، واكتب رابط متجرك وأرفق صورة للمشكلة. نرد خلال 24 ساعة.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* a row of buttons where one is chosen */
+const choose=(box,names,run,first=0)=>{
+  const all=names.map((html,i)=>{const b=document.createElement('button');b.type='button';b.id=box.id+'-'+i;b.innerHTML=html;b.onclick=()=>set(i);box.append(b);return b});
+  const set=i=>{all.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));run(i)};
+  set(first);
+};
+
+/* store colours */
+const hues=[['أصفر ختم','khatm','#ffc93c'],['بنفسجي','plum','#5f2656'],['أزرق','blue','#1a56b8'],['أخضر','green','#2b6339'],['وردي','rose','#c2185b'],['أسود','black','#111']];
+choose($('dots'),hues.map(h=>`<i style="--c:${h[2]}"></i>${h[0]}`),i=>{[...$('three').children].forEach((d,k)=>d.classList.toggle('on',k===(i?1:0)));const n=new Image,u=`img/colors/${hues[i][1]}.jpg`;n.onload=()=>{if($('dots-'+i).getAttribute('aria-pressed')==='true'){$('hue').src=u;$('hue').alt='الصفحة الرئيسية باللون: '+hues[i][0]}};n.src=u});
+
+/* the engraving, drawn as the theme draws it */
+const T=Math.PI*2,W=1024,H=W/1.586;
+const lines={
+  rosette(c){for(const [r0,amp,n,p] of [[232,62,26,8],[118,40,18,15]])for(let j=0;j<n;j++){const ph=j/n*T;c.beginPath();for(let i=0;i<=300;i++){const t=i/300*T,w=Math.sin(p*t+ph)*(.72+.28*Math.cos(2*t+ph*.5)),q=r0+amp*w+9*Math.sin(p*3*t-ph);c.lineTo(250+q*Math.cos(t),285+q*Math.sin(t))}c.stroke()}
+    for(let j=0;j<15;j++){const ph=j/15*T;c.beginPath();for(let i=0;i<=160;i++){const u=i/160,e=13+24*Math.sin(u*Math.PI*3+.6)**2;c.lineTo(u*W,H-(112+26*Math.sin(u*5+8)+e*Math.sin(u*24+ph)))}c.stroke()}},
+  star(c){for(let j=0;j<46;j++)for(const q of [0,Math.PI/4]){const r=304-j*6,t=q+j*.0085;c.beginPath();for(let i=0;i<4;i++)c.lineTo(250+r*Math.cos(t+i*T/4),285+r*Math.sin(t+i*T/4));c.closePath();c.stroke()}},
+  relief(c){const hill=(u,v,a,b,r)=>Math.exp(-((u-a)**2+(v-b)**2)/r);for(let j=0;j<74;j++){const v=j/73;c.beginPath();for(let i=0;i<=150;i++){const u=i/150*.74,z=hill(u,v,.25,.52,.018)*1.25+hill(u,v,.36,.3,.01)*.7-hill(u,v,.1,.16,.01)*.5;c.lineTo(u*W,v*H*1.12-z*150)}c.stroke()}}
+};
+const engrave=name=>{const c=$('ink').getContext('2d');c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);c.lineWidth=1.6;c.strokeStyle='#fff';lines[name](c);
+  /* foil: colour runs across the lines, and they fade before the name */
+  c.globalCompositeOperation='source-in';const g=c.createLinearGradient(0,H,W*.62,0);g.addColorStop(0,'#bfe3ff');g.addColorStop(.4,'#d9f2b4');g.addColorStop(.75,'#ffe9a3');g.addColorStop(1,'#ffffff30');c.fillStyle=g;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'};
+choose($('pick'),['وردة','نجمة','خطوط بارزة'],i=>engrave(['rosette','star','relief'][i]));
+
+/* product kinds */
+const kinds=[['بطاقة رقمية','كود','الكود يصلك بعد الدفع','رخصة برنامج','#1a56b8'],['بطاقة باسم «اشتراك»','اشتراك','يُفعّل بعد الدفع','اشتراك سنة','#24466f'],['منتج رقمي','ملف','تحميل بعد الدفع','قالب عرض','#5f2656'],['خدمة أو حجز','خدمة','نتواصل معك بعد الطلب','تصميم شعار','#0b5c6b'],['مجموعة منتجات','مجموعة','عدة منتجات في طلب واحد','حزمة البداية','#b33a1e'],['منتج جاهز','منتج','يُشحن إلى عنوانك','دفتر ملاحظات','#2b6339']];
+choose($('list'),kinds.map(k=>`<b>${k[0]}</b><span>${k[2]}</span>`),i=>{const k=kinds[i];$('cname').textContent=k[3];$('ckind').textContent=k[1];$('cstrip').textContent=k[2];$('stage').style.setProperty('--tone',k[4])});
+
+/* order of the home page by what the store sells */
+const part={hero:'الواجهة',links:'روابط سريعة',kinds:'لوحات الأقسام',featured:'منتجات مميزة',deal:'عرض ينتهي قريباً',story:'قصة البطاقة',gift:'قسم الهدايا',reviews:'آراء العملاء',faq:'أسئلة متكررة'};
+const sell=[['أكواد وبطاقات','hero links featured deal story reviews faq'],['اشتراكات','hero featured story deal reviews faq'],['ملفات ودورات','hero kinds featured reviews faq'],['خدمات','hero kinds story featured reviews faq'],['هدايا','hero gift featured story reviews faq']];
+choose($('sell'),sell.map(s=>s[0]),i=>{$('order').innerHTML=sell[i][1].split(' ').map((k,n)=>`<li><img src="img/sections/${k}.jpg" width="640" height="360" alt=""><b>${n+1}. ${part[k]}</b></li>`).join('')});
+
+/* the other six sections */
+$('more').innerHTML=[
+['kinds',619,'لوحات الأقسام','من لوحتين إلى خمس، تُقرأ من قائمة متجرك تلقائياً. أو اكتبها بنفسك واختر لكل لوحة صورة ولوناً ورابطاً.'],
+['links',345,'روابط سريعة','دوائر صغيرة للأقسام أو لأي رابط، حتى اثني عشر. الرابط الذي لا صورة له يظهر بأول حرف من اسمه.'],
+['story',619,'قصة البطاقة','من خطوتين إلى أربع تشرح كيف يشتري الزائر ويستلم. لكل خطوة كلمة كبيرة وعنوان وشرح.'],
+['deal',605,'عرض ينتهي قريباً','عدّ تنازلي لمنتج عليه تخفيض له تاريخ انتهاء. إذا لم تختر منتجاً ظهر أول عرض في متجرك.'],
+['gift',619,'قسم الهدايا','يكتب المتسوق اسم من يهديه فيظهر على البطاقة في الصورة. الاسم للعرض هنا فقط، ولا يُرسل مع الطلب.'],
+['faq',344,'أسئلة متكررة','حتى اثني عشر سؤالاً. ابدأ بما يسألك عنه زبائنك: متى يصل الكود؟ وماذا لو لم يعمل؟']
+].map(([f,h,t,p])=>`<div><figure class="shot"><img loading="lazy" src="img/${f}.jpg" width="1100" height="${h}" alt="قسم ${t}"></figure><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+/* pins on the product picture, in percent */
+$('pins').innerHTML=[[90.6,45.4],[46.8,29.8],[46.8,45],[46.8,68.6],[46.8,74.2],[46.8,87.2],[7.6,95.9]].map(([x,y],i)=>`<span style="left:${x}%;top:${y}%" aria-hidden="true">${i+1}</span>`).join('');
+
+/* every setting, by its name in the editor */
+$('sets').innerHTML=[
+['المظهر','',[['ألوان المتجر','ألوان ختم، أو درجات من لون متجرك، أو أربعة ألوان تختارها'],['خط العناوين','خط ختم العريض، أو خط المتجر'],['حجم العناوين','كبير أو متوسط'],['المسافة بين الأقسام','متقاربة أو متوسطة أو واسعة'],['وضع الألوان','فاتح، أو داكن، أو حسب جهاز الزائر'],['زر الفاتح والداكن','يختار الزائر بنفسه، ويحفظ المتجر اختياره'],['شعار الوضع الداكن','شعار فاتح بخلفية شفافة حتى لا يختفي شعارك']]],
+['بطاقات المنتجات','',[['شكل الصورة','شكل البطاقة، أو مربعة، أو أفقية، أو طولية'],['صورة المنتج الرقمي','صورتك إن وُجدت، أو البطاقة دائماً'],['نقش البطاقات','وردة أو نجمة أو خطوط بارزة'],['ترتيب البطاقة','الصورة فوق الاسم أو بجانبه'],['زر «أعلمني عند التوفر»','للمنتجات التي نفدت كميتها']]],
+['صفحة المنتج','',[['شريط يُكشط','يظهر تحته مثال على ما سيصل المتسوق'],['المدد والفئات','خيارات ظاهرة بدل القائمة المنسدلة'],['خطوات الاستخدام','ثلاث خطوات تحت زر الشراء حسب نوع المنتج'],['طرق الدفع','شعارات الطرق المفعّلة في متجرك'],['وعدك للمتسوق','ثلاث خانات تكتبها أنت'],['زر الشراء الثابت','يبقى أسفل شاشة الجوال أثناء التمرير'],['تكبير الصورة','بالفأرة على الكمبيوتر، وبالضغط على الجوال'],['طي الخيارات','للمنتج الذي له أكثر من خيارين']]],
+['نصوص التسليم والاستخدام','',[['أكتب النصوص بنفسي','عند تفعيله تظهر خانة لكل نوع: كيف يصل، وخطوات استخدامه']]],
+['زر واتساب','',[['زر في كل الصفحات','يستخدم الرقم المحفوظ في «قنوات خدمة العملاء»'],['بداية الرسالة','تحية تكتبها أنت قبل اسم المنتج']]],
+['أعلى الصفحة وأسفلها','من «صفحات المتجر»: إعدادات رأس الصفحة، وإعدادات تذييل الصفحة.',[['القائمة الثابتة','تبقى ظاهرة أثناء التمرير'],['قائمة «المزيد»','تجمع الروابط التي لا تتسع في السطر'],['قائمة الأمنيات','أيقونة قلب بجانب السلة'],['اسم المتجر كبيراً','يملأ عرض الصفحة في آخرها'],['أسفل الصفحة في الجوال','عند إيقافه تنتقل بياناته إلى نافذة «حسابي»']]],
+['صفحات أخرى','',[['«بطاقاتي» في الطلبات','مشتريات العميل الرقمية كبطاقات، وكل بطاقة تفتح طلبها'],['مسار التنقل','أعلى صفحة القسم وصفحة المنتج']]]
+].map(([h,p,r])=>`<div><h3>${h}</h3>${p?`<p>${p}</p>`:''}<dl class="rows">${r.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`).join('');
+
+/* picture sizes, to scale */
+$('frames').innerHTML=[['الواجهة على الكمبيوتر',1920,1080],['الواجهة على الجوال',1080,1620],['لوحة القسم',900,1125],['قسم الهدايا',1200,1200],['رابط سريع',300,300],['شعار الوضع الداكن',450,126]].map(([n,w,t])=>`<li><i style="--w:${w};--t:${t}"></i><b>${n}</b>العرض ${w} والارتفاع ${t}</li>`).join('');
+}
+</script>
+</body>
+</html>
